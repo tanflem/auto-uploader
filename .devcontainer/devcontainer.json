@@ -1,0 +1,40 @@
+{
+  "name": "Auto Uploader",
+  "image": "mcr.microsoft.com/devcontainers/typescript-node:22",
+
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": {
+      "label": "Next.js Dev Server",
+      "onAutoForward": "notify"
+    }
+  },
+
+  "postCreateCommand": "bash .devcontainer/post-create.sh",
+  "postStartCommand": "npm run dev",
+
+  "containerEnv": {
+    "DATABASE_URL": "file:./dev.db",
+    "TMP_DIR": "/workspaces/auto-uploader/tmp"
+  },
+
+  "mounts": [
+    "source=auto-uploader-node-modules,target=${containerWorkspaceFolder}/node_modules,type=volume",
+    "source=auto-uploader-db,target=${containerWorkspaceFolder}/prisma/db,type=volume"
+  ],
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "Prisma.prisma",
+        "bradlc.vscode-tailwindcss",
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode"
+      ],
+      "settings": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode",
+        "editor.formatOnSave": true
+      }
+    }
+  }
+}

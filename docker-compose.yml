@@ -1,0 +1,17 @@
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    env_file: .env.local
+    environment:
+      - DATABASE_URL=file:./db/dev.db
+      - TMP_DIR=/app/tmp
+    volumes:
+      - db-data:/app/prisma/db
+      - tmp-data:/app/tmp
+    restart: unless-stopped
+
+volumes:
+  db-data:
+  tmp-data:
